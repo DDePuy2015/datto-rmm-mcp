@@ -7,9 +7,10 @@ import { createInterface } from 'node:readline';
 assert.equal(process.platform, 'linux');
 assert.equal(process.arch, 'x64');
 assert.equal(process.getuid(), 1001);
-assert.match(process.versions.node, /^26\./);
+assert.equal(process.versions.node, '26.15.1');
 for (const [name, version] of Object.entries({
-  '@modelcontextprotocol/sdk': '1.32.1',
+  '@modelcontextprotocol/sdk': '1.32.2',
+  'cross-spawn': '7.1.2',
   'proxy-addr': '2.0.8',
   'fast-uri': '3.1.9',
   hono: '4.13.16',
