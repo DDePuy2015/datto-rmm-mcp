@@ -1,5 +1,5 @@
 # Multi-stage build for efficient container size
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS builder
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS builder
 
 # Build arguments
 ARG VERSION="unknown"
@@ -37,11 +37,17 @@ RUN --mount=type=secret,id=github_token \
     rm -f .npmrc
 
 # Production stage
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS production
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS production
 
-# Patch CVE-2026-4738 in the pinned Alpine base before copying application files.
-# Official Alpine 3.24 repository supplies zlib 1.4-r0; the scan remains unsuppressed.
-RUN apk add --no-cache 'zlib>=1.4-r0'
+# Keep the reviewed Node base digest and require patched Alpine runtime packages.
+# The BusyBox build ships these three packages in the base image.
+RUN apk add --no-cache --upgrade \
+    'busybox>=1.37.0-r35' \
+    'busybox-binsh>=1.37.0-r35' \
+    'ssl_client>=1.37.0-r35' \
+    'libcrypto3>=3.5.10-r0' \
+    'libssl3>=3.5.10-r0' \
+    'zlib>=1.4-r0'
 
 # Create a non-root user for security
 RUN addgroup -g 1001 -S datto && \
