@@ -12,7 +12,7 @@ REPOSITORY = "DDePuy2015/datto-rmm-mcp"
 WORKFLOW = f"https://github.com/{REPOSITORY}/.github/workflows/publish-image.yml@refs/heads/main"
 INDEX = "application/vnd.oci.image.index.v1+json"
 MANIFEST = "application/vnd.oci.image.manifest.v1+json"
-NODE_DIGEST = "6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5"
+NODE_DIGEST = "dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f"
 SHA = re.compile(r"^[0-9a-f]{40}$")
 DIGEST = re.compile(r"^sha256:[0-9a-f]{64}$")
 
